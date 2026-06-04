@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Offline – Super Red Metallic Fitness Gym</title>
+  
+  <!-- Match theme from manifest & install page -->
+  <meta name="theme-color" content="#c8102e"/>
+  
+  <style>
+    :root {
+      --red-metallic: #c8102e;
+      --red-dark: #a00d24;
+      --bg-dark: #0f0f0f;
+      --text-light: #f0f0f0;
+      --glow: rgba(200, 16, 46, 0.5);
+    }
+    
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(to bottom, var(--bg-dark), #1a1a1a);
+      color: var(--text-light);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1rem;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 480px;
+    }
+    h1 {
+      font-size: 3rem;
+      color: var(--red-metallic);
+      text-shadow: 0 0 20px var(--glow), 0 0 40px var(--glow);
+      margin-bottom: 1.2rem;
+      letter-spacing: -1px;
+    }
+    .subtitle {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #ddd;
+      margin-bottom: 2rem;
+    }
+    .message {
+      font-size: 1.2rem;
+      margin: 1.5rem 0 2.5rem;
+      opacity: 0.9;
+    }
+    .motivation {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: var(--red-metallic);
+      margin: 2rem 0;
+      text-shadow: 0 0 10px var(--glow);
+    }
+    .action {
+      background: rgba(200,16,46,0.15);
+      border: 1px solid rgba(200,16,46,0.4);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 2rem 0;
+      font-size: 1.1rem;
+    }
+    .reconnect-btn {
+      background: var(--red-metallic);
+      color: white;
+      border: none;
+      padding: 1rem 2.5rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border-radius: 50px;
+      margin-top: 1.5rem;
+      cursor: pointer;
+      box-shadow: 0 6px 20px var(--glow);
+      transition: all 0.3s;
+    }
+    .reconnect-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px var(--glow);
+    }
+    footer {
+      margin-top: 3rem;
+      font-size: 0.95rem;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>You're Offline</h1>
+    <p class="subtitle">No Signal? Your Gains Don't Wait.</p>
+
+    <p class="message">
+      Looks like you're in beast mode without connection.<br>
+      Stay locked in – we've got some features cached and ready.
+    </p>
+
+    <div class="motivation">
+      "The pain you feel today will be the strength you feel tomorrow."
+    </div>
+
+    <div class="action">
+      <strong>What you can still do:</strong><br>
+      • View saved workouts / progress (if logged in before)<br>
+      • Check class schedule from last sync<br>
+      • Read motivation & form tips cached in the app
+    </div>
+
+    <button class="reconnect-btn" onclick="window.location.reload()">
+      Reconnect & Train Harder
+    </button>
+
+    <footer>
+      Super Red Metallic Fitness Gym • Subic, Zambales • #PowerInRed
+    </footer>
+  </div>
+
+</body>
+</html>

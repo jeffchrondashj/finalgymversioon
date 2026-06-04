@@ -1,0 +1,29 @@
+{
+  "name": "SRM Fitness Gym",
+  "short_name": "SRM Fitness",
+  "description": "Join SRM Fitness Gym – Transform Your Body & Mind in a motivating community environment",
+  "start_url": "/index.php",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "background_color": "#111827",
+  "theme_color": "#eab308",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "assets/app-icon/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/app-icon/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["health", "fitness", "sports"],
+  "dir": "ltr",
+  "lang": "en",
+  "prefer_related_applications": false
+}

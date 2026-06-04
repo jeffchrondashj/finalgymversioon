@@ -1,0 +1,9 @@
+{
+    "require": {
+        "paymongo/paymongo-php": "^0.0.0",
+        "phpmailer/phpmailer": "^7.0",
+        "dompdf/dompdf": "^3.1",
+        "pragmarx/google2fa": "^9.0",
+        "bacon/bacon-qr-code": "^3.0"
+    }
+}

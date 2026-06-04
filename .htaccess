@@ -1,0 +1,153 @@
+# ===============================
+# CORE
+# ===============================
+RewriteEngine On
+Options -Indexes
+# Force HTTPS with HSTS
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+</IfModule>
+# ===============================
+# PROTECT .HTACCESS ITSELF
+# ===============================
+<Files ".htaccess">
+    Require all denied
+</Files>
+
+# ===============================
+# CUSTOM 403 PAGE
+# ===============================
+ErrorDocument 403 /403.php
+
+# ===============================
+# SECURITY: BLOCK SENSITIVE FILES
+# ===============================
+
+# Block environment files
+<FilesMatch "^\.env">
+    Require all denied
+</FilesMatch>
+
+# Block config PHP files (case-insensitive)
+<FilesMatch "(database|mailer|paymongo)\.php$">
+    Require all denied
+</FilesMatch>
+
+# Block hidden files (.git, .svn, .htaccess, etc)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Block backups & dumps
+<FilesMatch "\.(log|sql|bak|backup|old|swp)$">
+    Require all denied
+</FilesMatch>
+
+# ===============================
+# FORCE HTTPS
+# ===============================
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# ===============================
+# CLEAN URLS (NO .php)
+# ===============================
+
+# Redirect .php to clean URL
+RewriteCond %{THE_REQUEST} \s/+(.+)\.php[\s?]
+RewriteRule ^ %1 [R=301,L]
+
+# Internally map clean URL to .php
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.+)$ $1.php [L,QSA]
+
+# ===============================
+# BASIC SECURITY HEADERS
+# ===============================
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ===============================
+# MAINTENANCE MODE (OPTIONAL)
+# ===============================
+ %{REMOTE_ADDR} !^YOUR_IP_HERE$
+ RewriteRule ^ /maintenance.php [R=302,L]
+
+
+# ===============================
+# ANTI-PENETRATION HARDENING
+# ===============================
+
+# ------------------------------------------------
+# BLOCK SUSPICIOUS REQUEST METHODS
+# ------------------------------------------------
+<LimitExcept GET POST HEAD>
+    Require all denied
+</LimitExcept>
+
+# ------------------------------------------------
+# BLOCK COMMON SQL INJECTION ATTEMPTS
+# ------------------------------------------------
+RewriteCond %{QUERY_STRING} (\bunion\b|\bselect\b|\binsert\b|\bdrop\b|\bupdate\b|\bdelete\b) [NC]
+RewriteRule .* - [F,L]
+
+# ------------------------------------------------
+# BLOCK XSS ATTEMPTS
+# ------------------------------------------------
+RewriteCond %{QUERY_STRING} (<|%3C|script|alert|onerror|onload) [NC]
+RewriteRule .* - [F,L]
+
+# ------------------------------------------------
+# BLOCK COMMAND INJECTION
+# ------------------------------------------------
+RewriteCond %{QUERY_STRING} (base64_encode|eval\(|system\(|exec\(|shell_exec|passthru) [NC]
+RewriteRule .* - [F,L]
+
+# ------------------------------------------------
+# BLOCK PATH TRAVERSAL
+# ------------------------------------------------
+RewriteCond %{QUERY_STRING} (\.\./|\.\.%2f|%2e%2e%2f) [NC]
+RewriteRule .* - [F,L]
+
+# ------------------------------------------------
+# BLOCK COMMON SCANNERS / BOTS
+# ------------------------------------------------
+RewriteCond %{HTTP_USER_AGENT} (sqlmap|nikto|fimap|nessus|acunetix|wpscan|dirbuster) [NC]
+RewriteRule .* - [F,L]
+
+# ------------------------------------------------
+# DISABLE PHP EXECUTION IN UPLOADS
+# (IMPORTANT FOR FILE UPLOAD FORMS)
+# ------------------------------------------------
+<Directory "/uploads">
+    <FilesMatch "\.(php|phtml|php3|php4|php5|phar)$">
+        Require all denied
+    </FilesMatch>
+</Directory>
+
+# ------------------------------------------------
+# PREVENT FILE INCLUSION ATTEMPTS
+# ------------------------------------------------
+RewriteCond %{QUERY_STRING} (php://|input://|expect://|data://) [NC]
+RewriteRule .* - [F,L]
+
+# ===============================
+# SECURITY HEADERS (ANTI-CLICKJACKING)
+# ===============================
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "DENY"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+# Ensure Apache's mod_headers module is enabled
+
+# ===============================
+# HIDE SERVER INFO
+# ===============================
+ServerSignature Off
+

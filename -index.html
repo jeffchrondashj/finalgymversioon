@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Under Maintenance | Super Red Metallic Fitness Gym</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* ================= BODY ================= */
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #2a2a2a, #000 75%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    overflow: hidden;
+}
+
+/* ================= PARTICLES ================= */
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(#ffbd59 1px, transparent 1px),
+        radial-gradient(#ffbd59 1px, transparent 1px);
+    background-size: 140px 140px, 220px 220px;
+    opacity: 0.12;
+    animation: particlesMove 35s linear infinite;
+}
+
+@keyframes particlesMove {
+    from { background-position: 0 0, 0 0; }
+    to { background-position: 1000px 700px, -800px -500px; }
+}
+
+/* ================= CONTAINER ================= */
+.container {
+    text-align: center;
+    padding: 40px;
+    max-width: 620px;
+    z-index: 1;
+    animation: fadeIn 1.6s ease forwards;
+}
+
+/* ================= METALLIC TITLE ================= */
+.metallic-text {
+    font-size: 3.2rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    background: linear-gradient(
+        120deg,
+        #fff1c1,
+        #ffbd59,
+        #c9972b,
+        #ffbd59,
+        #fff1c1
+    );
+    background-size: 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 15px rgba(255, 189, 89, 0.4);
+    animation: shimmer 3s linear infinite, breathe 4s ease-in-out infinite;
+}
+
+/* ================= ERROR CODE ================= */
+.error-code {
+    font-size: 7rem;
+    font-weight: 900;
+    margin: 20px 0;
+    color: #ffbd59;
+    text-shadow: 0 0 35px rgba(255, 189, 89, 0.9);
+    animation: float 3s ease-in-out infinite;
+}
+
+/* ================= DIVIDER ================= */
+.divider {
+    width: 150px;
+    height: 4px;
+    margin: 25px auto;
+    background: linear-gradient(90deg, #ffbd59, #c9972b);
+    border-radius: 10px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* ================= TEXT ================= */
+.message {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #e6e6e6;
+    margin-bottom: 20px;
+    animation: slideUp 1.2s ease forwards;
+}
+
+.footer-text {
+    font-size: 0.95rem;
+    color: #ccc;
+    margin-top: 10px;
+    animation: slideUp 1.5s ease forwards;
+}
+
+/* ================= LOADER ================= */
+.loader {
+    width: 100%;
+    max-width: 340px;
+    height: 10px;
+    margin: 20px auto 8px;
+    background: #1f1f1f;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.9);
+}
+
+.loader-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ffbd59, #c9972b);
+    box-shadow: 0 0 15px rgba(255,189,89,0.9);
+    border-radius: 10px;
+    transition: width 0.25s ease;
+}
+
+.progress-text {
+    font-size: 0.95rem;
+    color: #ffdd99;
+    letter-spacing: 1px;
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes shimmer {
+    from { background-position: 0%; }
+    to { background-position: 300%; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 10px rgba(255,189,89,0.4); }
+    50% { box-shadow: 0 0 30px rgba(255,189,89,0.9); }
+    100% { box-shadow: 0 0 10px rgba(255,189,89,0.4); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes breathe {
+    0%, 100% { letter-spacing: 1px; }
+    50% { letter-spacing: 3px; }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 480px) {
+    .metallic-text { font-size: 2.2rem; }
+    .error-code { font-size: 5rem; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="metallic-text">Super Red Metallic</div>
+    <div class="metallic-text">Fitness Gym</div>
+
+    <div class="error-code">404</div>
+
+    <div class="divider"></div>
+
+    <p class="message">
+        This page is currently undergoing maintenance.<br>
+        We’re strengthening our system to serve you better.
+    </p>
+
+    <div class="loader">
+        <div class="loader-bar"></div>
+    </div>
+
+    <div class="progress-text">
+        System Upgrade: <span id="progressValue">0%</span>
+    </div>
+
+    <p class="footer-text">
+        Please come back again next time 💪
+    </p>
+</div>
+
+<script>
+let progress = 0;
+const maxProgress = 70;
+
+const bar = document.querySelector('.loader-bar');
+const text = document.getElementById('progressValue');
+
+const interval = setInterval(() => {
+    if (progress < maxProgress) {
+        progress += Math.floor(Math.random() * 3) + 1;
+        if (progress > maxProgress) progress = maxProgress;
+
+        bar.style.width = progress + "%";
+        text.textContent = progress + "%";
+    } else {
+        clearInterval(interval);
+    }
+}, 120);
+</script>
+
+</body>
+</html>
